@@ -1,0 +1,26 @@
+{
+  "household": {
+    "people": [
+      {"name": "him", "sex": "male", "age": 70},
+      {"name": "her", "sex": "female", "age": 65}
+    ]
+  },
+  "mortality": {
+    "model": "gompertz",
+    "by_sex": {
+      "male": {"q0": 0.0098, "k": 0.091, "age0": 60},
+      "female": {"q0": 0.0058, "k": 0.101, "age0": 60}
+    }
+  },
+  "horizon": {"max_age": 110},
+  "returns": {
+    "model": "lognormal_iid",
+    "assets": [{"name": "stocks", "log_mean": 0.07, "log_std": 0.18}],
+    "n_paths": 5000,
+    "seed": 0
+  },
+  "portfolio": {"initial": {"stocks": 1000000}},
+  "utility": {"eta": 1.5, "rho": 0.0, "consumption": "shared"},
+  "strategy": {"type": "constant_fraction", "params": {"fraction": 0.04}},
+  "optimization": {"enabled": true, "variable": "fraction", "bounds": [0.005, 0.5]}
+}

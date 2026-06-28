@@ -22,8 +22,29 @@ python -m venv .venv
   - `allocation.py` — how a withdrawal is split across assets (`proportional`).
   - `mortality.py` — Gompertz hazard / survival curves.
   - `utility.py` — CRRA utility and the NPV-of-utility objective.
+  - `config.py` — load/validate a JSON config (fail-fast).
+  - `returns.py` — Monte Carlo return-path generation (`lognormal_iid`).
+  - `objective.py` — config + fraction → expected NPV of utility (couple objective).
+  - `optimize.py` — choose the withdrawal fraction maximizing expected utility.
+  - `__main__.py` — CLI: `python -m invest_sim <config.json>`.
+- `configs/` — sample JSON configurations.
 - `tests/` — pytest tests.
-- `examples/run_basic.py` — a minimal end-to-end run.
+- `examples/run_basic.py` — a minimal hand-wired run.
+
+## Config-driven runs
+
+Everything for a scenario lives in a JSON file (no hard-coded numbers). Run:
+
+```bash
+.venv/bin/python -m invest_sim configs/couple_constant_fraction.json
+```
+
+The sample models a couple (male 70, female 65), a single risky asset with annual
+log-return Normal(0.07, 0.18), Gompertz mortality by sex, CRRA utility
+(`eta=1.5`, `rho=0`), and a constant-fraction-of-wealth withdrawal rule whose
+fraction is optimized to maximize the expected NPV of utility. The household
+objective sums the living people's utilities (each enjoys the full withdrawal
+while alive). See `configs/couple_constant_fraction.json` for the schema.
 
 ## Quick example
 
