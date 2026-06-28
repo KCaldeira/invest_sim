@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invest_sim"
+version = "0.1.0"
+description = "Simulate and optimize retirement withdrawal strategies to maximize NPV of utility."
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "openpyxl"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["invest_sim"]
